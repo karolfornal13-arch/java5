@@ -14,6 +14,8 @@ class Main {
         System.out.println("2 - wyświetlenie listy studentów");
         System.out.println("3 - wyjdz");
         System.out.println("4 - szukaj");
+        System.out.println("5 - usuniecia");
+
 
         int x = scanner.nextInt();
 
@@ -51,6 +53,25 @@ class Main {
             if (map.containsKey(szukaneImie)) {
               Student znaleziony = map.get(szukaneImie);
               System.out.println("Znaleziono: " + znaleziony.ToString());
+            } else {
+              System.out.println("Nie znaleziono studenta o podanym imieniu.");
+            }
+            break;
+          }
+          case 5:{
+            System.out.println("Podaj imię studenta do usunięcia:");
+            String usuwaneImie = scanner.next();
+            Map<String, Student> map = new HashMap<>();
+            for (Student current : s.getStudents()) {
+              map.put(current.GetName(), current);
+            }
+            if (map.containsKey(usuwaneImie)) {
+              Student usuniety = map.remove(usuwaneImie);
+              System.out.println("Usunięto: " + usuniety.ToString());
+              new java.io.FileWriter("db.txt", false).close();
+              for (Student pozostaly : map.values()) {
+                s.addStudent(pozostaly);
+              }
             } else {
               System.out.println("Nie znaleziono studenta o podanym imieniu.");
             }
