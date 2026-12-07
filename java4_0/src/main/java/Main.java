@@ -1,5 +1,5 @@
 import java.io.IOException;
-import java.util.Scanner;
+import java.util.*;
 
 class Main {
   public static void main(String[] args) {
@@ -13,6 +13,8 @@ class Main {
         System.out.println("1 - dodanie nowego studenta");
         System.out.println("2 - wyświetlenie listy studentów");
         System.out.println("3 - wyjdz");
+        System.out.println("4 - szukaj");
+
         int x = scanner.nextInt();
 
         switch (x) {
@@ -37,6 +39,21 @@ class Main {
           }
           case 3: {
             pentla = false;
+            break;
+          }
+          case 4:{
+            System.out.println("Podaj imię studenta do wyszukania:");
+            String szukaneImie = scanner.next();
+            Map<String, Student> map = new HashMap<>();
+            for (Student current : s.getStudents()) {
+              map.put(current.GetName(), current); 
+            }
+            if (map.containsKey(szukaneImie)) {
+              Student znaleziony = map.get(szukaneImie);
+              System.out.println("Znaleziono: " + znaleziony.ToString());
+            } else {
+              System.out.println("Nie znaleziono studenta o podanym imieniu.");
+            }
             break;
           }
           default: {
