@@ -15,6 +15,8 @@ class Main {
         System.out.println("3 - wyjdz");
         System.out.println("4 - szukaj");
         System.out.println("5 - usuniecia");
+        System.out.println("6 - edycja");
+
 
 
         int x = scanner.nextInt();
@@ -59,7 +61,7 @@ class Main {
             break;
           }
           case 5:{
-            System.out.println("Podaj imię studenta do usunięcia:");
+            System.out.println("Podaj imię do usunięcia:");
             String usuwaneImie = scanner.next();
             Map<String, Student> map = new HashMap<>();
             for (Student current : s.getStudents()) {
@@ -74,6 +76,38 @@ class Main {
               }
             } else {
               System.out.println("Nie znaleziono studenta o podanym imieniu.");
+            }
+            break;
+          }
+          case 6: {
+            System.out.println("Podaj imię studenta do edycji:");
+            String nameedit = scanner.next();
+            System.out.println("Podaj nazwisko studenta do edycji:");
+            String surenameedit = scanner.next();
+            String szukanyKlucz = nameedit + " " + surenameedit;
+            Map<String, Student> map = new HashMap<>();
+            for (Student current : s.getStudents()) {
+              String klucz = current.GetName() + " " + current.GetSurename();
+              map.put(klucz, current);
+            }
+            if (map.containsKey(szukanyKlucz)) {
+              Student edytowany = map.get(szukanyKlucz);
+              System.out.println("Podaj nowy wiek:");
+              int nowyWiek = scanner.nextInt();
+              Student zaktualizowany = new Student(
+                  edytowany.GetName(),
+                  edytowany.GetSurename(),
+                  nowyWiek,
+                  edytowany.GetDate()
+              );
+              map.put(szukanyKlucz, zaktualizowany);
+              System.out.println("Zaktualizowano: " + zaktualizowany.ToString());
+              new java.io.FileWriter("db.txt", false).close();
+              for (Student student : map.values()) {
+                s.addStudent(student);
+              }
+            } else {
+              System.out.println("Nie znaleziono studenta o podanym imieniu i nazwisku.");
             }
             break;
           }
